@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<!--
+    TEMPLATE DE PÁGINA DE DISCIPLINA — BASE DE CONHECIMENTO UDESC
+
+    COMO PERSONALIZAR:
+    1. Altere título, identificação e textos da disciplina dentro do <body>.
+    2. Mantenha os nomes das classes (class) para preservar o visual.
+    3. Se renomear uma seção (id), atualize também o link correspondente no <nav>.
+    4. Para adicionar/remover perguntas, edite os botões do quiz E as explicações
+       na função responder(), no final do arquivo.
+    5. O CSS fica dentro de <style>
+    e o JavaScript dentro de <script>.
+    Evite apagar esses blocos.
+    -->
+    <html lang="pt-BR">
+    <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>
+    Ger&ecirc;ncia de Redes de Computadores | UDESC
+    </title>
+    <!--
+    CSS DA PÁGINA:
+    As regras abaixo controlam cores, espaçamentos, cards e layout responsivo.
+    Para manter o padrão do projeto, normalmente basta editar o conteúdo HTML.
+    Se precisar alterar o visual, mude as propriedades CSS sem remover seletores.
+    -->
+    <style>
+:root {
+    --cor-primaria: #005a32;
+    --cor-secundaria: #1e293b;
+    --cor-fundo: #f8fafc;
+    --cor-card: #fff;
+    --cor-texto: #334155;
+    --cor-destaque: #10b981;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+body {
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.65;
+}
+header {
+    background: linear-gradient(135deg,var(--cor-secundaria),var(--cor-primaria));
+    color: white;
+    padding: 2.5rem 5%;
+    text-align: center;
+}
+header h1 {
+    font-size: clamp(1.7rem,4vw,2.5rem);
+    margin-bottom: .5rem;
+}
+header p {
+    opacity: .92;
+}
+nav {
+    background: var(--cor-secundaria);
+    padding: .8rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 5px;
+}
+nav a:hover {
+    background: var(--cor-primaria);
+}
+main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 20px;
+}
+section {
+    margin-bottom: 2.5rem;
+}
+h2 {
+    color: var(--cor-secundaria);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #dbe5e0;
+    padding-bottom: .4rem;
+}
+h3 {
+    color: var(--cor-secundaria);
+    margin: .6rem 0;
+}
+p {
+    margin: .45rem 0;
+}
+.intro {
+    background: white;
+    border-left: 5px solid var(--cor-destaque);
+    padding: 1.4rem;
+    border-radius: 9px;
+    box-shadow: 0 4px 6px #0000000b;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 18px;
+}
+.card {
+    background: var(--cor-card);
+    padding: 1.3rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px #0000000b;
+    border-top: 4px solid var(--cor-primaria);
+}
+.tag {
+    display: inline-block;
+    background: #e2e8f0;
+    color: var(--cor-secundaria);
+    font-size: .75rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+.tabela-container {
+    overflow-x: auto;
+    background: white;
+    padding: 1.2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px #0000000b;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: .8rem;
+}
+th,td {
+    padding: 11px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+}
+th {
+    background: var(--cor-primaria);
+    color: white;
+}
+code,pre {
+    font-family: Consolas,monospace;
+    background: #eef2f7;
+    border-radius: 4px;
+}
+code {
+    padding: 2px 5px;
+}
+pre {
+    padding: 1rem;
+    overflow-x: auto;
+    line-height: 1.5;
+    margin: .7rem 0;
+}
+.note {
+    background: #ecfdf5;
+    border-left: 4px solid var(--cor-destaque);
+    padding: 1rem;
+    border-radius: 6px;
+    margin: 1rem 0;
+}
+.quiz-box {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px #0000000b;
+    border-left: 5px solid var(--cor-destaque);
+}
+.btn-opcao {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    margin: 8px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f1f5f9;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.btn-opcao:hover {
+    background: #e2e8f0;
+}
+#resultado-quiz {
+    margin-top: 12px;
+    font-weight: bold;
+}
+input[type=search] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+a {
+    color: var(--cor-primaria);
+}
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: var(--cor-secundaria);
+    color: white;
+    margin-top: 3rem;
+}
+footer a {
+    color: #a7f3d0;
+}
+ul,ol {
+    padding-left: 1.4rem;
+    margin: .5rem 0;
+}
+@media (max-width: 600px) {
+nav {
+    position: static;
+}
+main {
+    padding: 0 14px;
+}
+.tabela-container {
+    padding: .7rem;
+}
+}
+  </style>
+ </head>
+ <body>
+  <!--
+      CABEÇALHO DA DISCIPLINA
+      Edite o <h1>, o curso, o código da disciplina, o semestre e a carga horária.
+      Se algum dado não se aplicar à disciplina do colega, remova apenas o parágrafo
+      correspondente, mantendo as tags HTML corretamente fechadas.
+  -->
+  <header>
+   <h1>
+    Ger&ecirc;ncia de Redes de Computadores
+   </h1>
+   <p>
+    Base de conhecimento &bull; Bacharelado em Sistemas de Informa&ccedil;&atilde;o &bull; UDESC/CEPLAN
+   </p>
+   <p>
+    Disciplina 8GRC004 &middot; Per&iacute;odo letivo 2026/2 &middot; Carga hor&aacute;ria: 36 horas
+   </p>
+  </header>
+  <!--
+      MENU DE NAVEGAÇÃO
+      Cada href="#nome-da-secao" deve corresponder ao id de uma seção abaixo.
+      Para criar um item, copie um link e troque o texto e o identificador.
+  -->
+  <nav>
+   <a href="index.html">
+    &larr; P&aacute;gina inicial
+   </a>
+   <a href="#visao-geral">
+    Vis&atilde;o geral
+   </a>
+   <a href="#objetivos">
+    Objetivos
+   </a>
+   <a href="#conceitos">
+    Conceitos
+   </a>
+   <a href="#sub-redes">
+    M&aacute;scaras de rede
+   </a>
+   <a href="#packet-tracer">
+    Cisco Packet Tracer
+   </a>
+   <a href="#quiz">
+    Quiz
+   </a>
+  </nav>
+  <!-- INÍCIO DO CONTEÚDO PRINCIPAL: personalize as seções abaixo. -->
+  <main>
+   <!--
+      1. SOBRE A DISCIPLINA
+      Substitua os parágrafos por uma apresentação breve da matéria e de seus temas.
+      Para adicionar outro parágrafo, copie uma linha <p>...</p>.
+   -->
+   <section class="intro" id="visao-geral">
+    <h2>
+     Sobre a disciplina
+    </h2>
+    <p>
+     Ger&ecirc;ncia de Redes de Computadores aborda o planejamento, a administra&ccedil;&atilde;o e o acompanhamento de redes, relacionando os fundamentos t&eacute;cnicos &agrave;s necessidades de ambientes reais. A proposta &eacute; compreender como uma infraestrutura &eacute; organizada, como seus servi&ccedil;os s&atilde;o configurados e como problemas de desempenho, disponibilidade e seguran&ccedil;a podem ser identificados e tratados.
+    </p>
+    <p>
+     Ao longo da disciplina, os conceitos s&atilde;o relacionados a situa&ccedil;&otilde;es pr&aacute;ticas de configura&ccedil;&atilde;o e comunica&ccedil;&atilde;o entre dispositivos, com aten&ccedil;&atilde;o a topologias, endere&ccedil;amento IP, servi&ccedil;os de rede e seguran&ccedil;a b&aacute;sica.
+    </p>
+   </section>
+   <!--
+      2. OBJETIVOS DE APRENDIZAGEM
+      Escreva aqui um parágrafo simples com o que os estudantes devem aprender.
+      Não é necessário criar cards; mantenha o texto dentro de <p>.
+   -->
+   <section id="objetivos">
+    <h2>
+     Objetivos de aprendizagem
+    </h2>
+    <p>
+     Compreender como as redes de computadores s&atilde;o organizadas e administradas, relacionando conceitos como endere&ccedil;amento IP, topologias, comunica&ccedil;&atilde;o por VoIP e controle de acesso com atividades pr&aacute;ticas de configura&ccedil;&atilde;o e testes em ambientes simulados.
+    </p>
+   </section>
+   <!--
+      3. CONCEITOS FUNDAMENTAIS
+      Edite cada card <article class="card conceito"> com um conceito da disciplina.
+      Troque a tag, o título <h3> e os parágrafos. Para adicionar outro conceito,
+      copie um card completo e cole dentro de <div class="grid" id="listaConceitos">.
+      Mantenha class="conceito" para que o filtro de pesquisa continue funcionando.
+   -->
+   <section id="conceitos">
+    <h2>
+     Conceitos fundamentais
+    </h2>
+    <input aria-label="Filtrar conceitos" id="buscaConceitos" placeholder="Filtrar conceitos desta p&aacute;gina..." type="search"/>
+    <div class="grid" id="listaConceitos">
+     <!-- CARD DE CONCEITO: copie este bloco para acrescentar um novo tema. -->
+     <!-- Modelo de card: copie este article completo para adicionar um conceito. -->
+     <article class="card conceito">
+      <span class="tag">
+       Infraestrutura
+      </span>
+      <h3>
+       Topologia de rede
+      </h3>
+      <p>
+       Representa como dispositivos e enlaces est&atilde;o organizados. A topologia f&iacute;sica descreve conex&otilde;es reais; a l&oacute;gica descreve como os dados circulam e como a rede &eacute; segmentada.
+      </p>
+      <p>
+       <strong>
+        Exemplo:
+       </strong>
+       computadores e telefones IP conectados a switches de acesso, que se ligam a um switch central e a um roteador.
+      </p>
+     </article>
+     <article class="card conceito">
+      <span class="tag">
+       Endere&ccedil;amento
+      </span>
+      <h3>
+       Endere&ccedil;o IPv4
+      </h3>
+      <p>
+       &Eacute; um endere&ccedil;o de 32 bits normalmente representado por quatro n&uacute;meros decimais, como
+       <code>
+        192.168.1.10
+       </code>
+       . O endere&ccedil;o e a m&aacute;scara identificam a rede e a parte destinada aos hosts.
+      </p>
+     </article>
+     <article class="card conceito">
+      <span class="tag">
+       Seguran&ccedil;a
+      </span>
+      <h3>
+       ACL &mdash; Access Control List
+      </h3>
+      <p>
+       Uma lista de controle de acesso define quais pacotes podem ser permitidos ou negados de acordo com crit&eacute;rios como origem, destino e protocolo. A ordem das regras importa e deve ser planejada com cuidado.
+      </p>
+     </article>
+     <article class="card conceito">
+      <span class="tag">
+       Comunica&ccedil;&atilde;o
+      </span>
+      <h3>
+       VoIP
+      </h3>
+      <p>
+       Voz sobre IP transporta chamadas telef&ocirc;nicas pela rede de dados. A qualidade depende, entre outros fatores, de lat&ecirc;ncia, jitter, perda de pacotes e capacidade dispon&iacute;vel.
+      </p>
+     </article>
+     <article class="card conceito">
+      <span class="tag">
+       Desempenho
+      </span>
+      <h3>
+       QoS &mdash; Qualidade de Servi&ccedil;o
+      </h3>
+      <p>
+       Conjunto de mecanismos para tratar o tr&aacute;fego de acordo com requisitos de servi&ccedil;o. Pode priorizar aplica&ccedil;&otilde;es sens&iacute;veis ao atraso, como voz e videoconfer&ecirc;ncia, quando a rede est&aacute; congestionada.
+      </p>
+     </article>
+     <article class="card conceito">
+      <span class="tag">
+       Servi&ccedil;os
+      </span>
+      <h3>
+       SLA &mdash; Acordo de N&iacute;vel de Servi&ccedil;o
+      </h3>
+      <p>
+       Define n&iacute;veis esperados para um servi&ccedil;o, como disponibilidade, tempos de resposta e responsabilidades. As m&eacute;tricas precisam ser claras para que o cumprimento possa ser acompanhado.
+      </p>
+     </article>
+    </div>
+   </section>
+   <!--
+      4. SEÇÃO DE TEMA COMPLEMENTAR
+      Este exemplo aborda máscaras de rede. Para adaptar o template, você pode
+      renomear o título e trocar os cards por exemplos importantes da sua disciplina.
+      Se alterar id="sub-redes", atualize também o link correspondente no menu.
+   -->
+   <section id="sub-redes">
+    <h2>
+     M&aacute;scaras de rede
+    </h2>
+    <p>
+     M&aacute;scara de rede &eacute; um conceito estudado para entender como os endere&ccedil;os IP s&atilde;o organizados e quais dispositivos fazem parte de uma mesma rede. Ela ajuda a configurar computadores e equipamentos corretamente e permite que eles se comuniquem com os destinos esperados.
+    </p>
+    <div class="grid">
+     <article class="card">
+      <span class="tag">
+       Exemplo
+      </span>
+      <h3>
+       <code>
+        /24
+       </code>
+      </h3>
+      <p>
+       &Eacute; comum em redes locais. Ajuda a identificar quais endere&ccedil;os pertencem &agrave; mesma rede, como em uma rede dom&eacute;stica ou de laborat&oacute;rio.
+      </p>
+     </article>
+     <article class="card">
+      <span class="tag">
+       Exemplo
+      </span>
+      <h3>
+       <code>
+        /32
+       </code>
+      </h3>
+      <p>
+       Representa um &uacute;nico endere&ccedil;o IP. &Eacute; &uacute;til quando uma configura&ccedil;&atilde;o precisa se referir a um dispositivo espec&iacute;fico.
+      </p>
+     </article>
+    </div>
+    <div class="note">
+     <strong>
+      Na pr&aacute;tica:
+     </strong>
+     durante as atividades, entender as m&aacute;scaras ajuda a configurar os endere&ccedil;os dos dispositivos no Packet Tracer e a identificar poss&iacute;veis erros de comunica&ccedil;&atilde;o.
+    </div>
+   </section>
+   <!--
+      5. FERRAMENTA OU ATIVIDADE PRÁTICA
+      Esta seção apresenta o uso do Cisco Packet Tracer na disciplina original.
+      Os colegas podem trocar o título e os parágrafos por uma ferramenta, laboratório
+      ou atividade prática da própria matéria. Também podem remover a seção e o link
+      do menu caso ela não faça sentido para a disciplina.
+   -->
+   <section id="packet-tracer">
+    <h2>
+     Uso do Cisco Packet Tracer na disciplina
+    </h2>
+    <p>
+     O Cisco Packet Tracer &eacute; utilizado nas atividades pr&aacute;ticas da disciplina para montar e testar redes virtuais sem precisar de equipamentos f&iacute;sicos. Nele, os alunos conectam computadores, switches, roteadores e telefones IP para compreender como os dispositivos se comunicam e como as configura&ccedil;&otilde;es influenciam o funcionamento da rede.
+    </p>
+    <p>
+     As pr&aacute;ticas realizadas incluem a montagem de topologias, a configura&ccedil;&atilde;o de endere&ccedil;os IP e m&aacute;scaras de rede, a cria&ccedil;&atilde;o de ramais VoIP e a configura&ccedil;&atilde;o de listas de controle de acesso (ACL) em roteadores. A simula&ccedil;&atilde;o permite testar a conectividade, observar os resultados e entender melhor os conceitos estudados em aula.
+    </p>
+    <div class="note">
+     O simulador serve como ambiente de aprendizagem para experimentar configura&ccedil;&otilde;es e investigar problemas de comunica&ccedil;&atilde;o de forma visual e controlada.
+    </div>
+   </section>
+   <!--
+      6. QUIZ DE REVISÃO
+      Edite o enunciado e o texto dos botões. No onclick, responder(N,true) indica
+      alternativa correta e responder(N,false) indica alternativa incorreta.
+      Use um número diferente para cada pergunta (1, 2, 3...). Cada pergunta precisa
+      de um parágrafo de resultado com id="resultado-quiz-N" (a pergunta 1 usa
+      id="resultado-quiz"). Atualize também o objeto explicacoes no JavaScript.
+   -->
+   <section class="quiz-box" id="quiz">
+    <h2>
+     Quiz de revis&atilde;o
+    </h2>
+    <p>
+     <strong>
+      1. O que representa o prefixo
+      <code>
+       /24
+      </code>
+      em um endere&ccedil;o IPv4?
+     </strong>
+    </p>
+    <button class="btn-opcao" onclick="responder(1,false)">
+     A) 24 dispositivos obrigatoriamente conectados &agrave; rede.
+    </button>
+    <button class="btn-opcao" onclick="responder(1,true)">
+     B) Os primeiros 24 bits identificam a parte de rede.
+    </button>
+    <button class="btn-opcao" onclick="responder(1,false)">
+     C) A rede possui exatamente 24 endere&ccedil;os IP.
+    </button>
+    <p id="resultado-quiz">
+    </p>
+    <hr style="margin:1.4rem 0;border:0;border-top:1px solid #e2e8f0"/>
+    <p>
+     <strong>
+      2. Para que serve uma ACL em um roteador?
+     </strong>
+    </p>
+    <button class="btn-opcao" onclick="responder(2,true)">
+     A) Permitir ou negar tr&aacute;fego conforme regras definidas.
+    </button>
+    <button class="btn-opcao" onclick="responder(2,false)">
+     B) Aumentar automaticamente a velocidade f&iacute;sica do enlace.
+    </button>
+    <button class="btn-opcao" onclick="responder(2,false)">
+     C) Substituir todos os endere&ccedil;os IP da rede.
+    </button>
+    <p id="resultado-quiz-2">
+    </p>
+    <hr style="margin:1.4rem 0;border:0;border-top:1px solid #e2e8f0"/>
+    <p>
+     <strong>
+      3. Para que &eacute; usado o VoIP?
+     </strong>
+    </p>
+    <button class="btn-opcao" onclick="responder(3,false)">
+     A) Para definir m&aacute;scaras de rede.
+    </button>
+    <button class="btn-opcao" onclick="responder(3,true)">
+     B) Para realizar chamadas de voz usando a rede de dados.
+    </button>
+    <button class="btn-opcao" onclick="responder(3,false)">
+     C) Para bloquear todo o tr&aacute;fego de um roteador.
+    </button>
+    <p id="resultado-quiz-3">
+    </p>
+   </section>
+  </main>
+  <!--
+      RODAPÉ
+      Edite a identificação do projeto se necessário. O link index.html volta à página
+      inicial; mantenha esse nome se o arquivo principal do grupo continuar assim.
+  -->
+  <footer>
+   <p>
+    Base de Conhecimento das Disciplinas da UDESC &bull; Ger&ecirc;ncia de Redes de Computadores
+   </p>
+   <p>
+    Projeto est&aacute;tico colaborativo &bull;
+    <a href="index.html">
+     Voltar &agrave; p&aacute;gina inicial
+    </a>
+   </p>
+  </footer>
+  <!--
+      JAVASCRIPT
+      responder() mostra o feedback do quiz. O evento do campo de busca filtra os cards.
+      Se mudar os IDs do HTML ou a quantidade de perguntas, revise as referências aqui.
+  -->
+  <script>
+   // Verifica a resposta escolhida no quiz e mostra um retorno ao estudante.
+   function responder(pergunta, correta) {
+       // A primeira pergunta usa o ID "resultado-quiz"; as demais incluem o número.
+       const idResultado = pergunta === 1
+           ? 'resultado-quiz'
+           : 'resultado-quiz-' + pergunta;
+       const feedback = document.getElementById(idResultado);
+
+       // Explicações exibidas quando a alternativa selecionada está correta.
+       const explicacoes = {
+           1: '/24 é uma máscara comum que ajuda a identificar quais endereços fazem parte da mesma rede.',
+           2: 'ACLs controlam o tráfego conforme regras de permissão e negação.',
+           3: 'VoIP permite transportar chamadas de voz pela rede de dados.'
+       };
+
+       if (correta) {
+           feedback.style.color = '#005a32';
+           feedback.textContent = 'Correto! ' + explicacoes[pergunta];
+       } else {
+           feedback.style.color = '#dc2626';
+           feedback.textContent = 'Não é essa. Revise o conceito e tente novamente.';
+       }
+   }
+
+   // Filtra os cards de conceitos conforme o texto digitado no campo de busca.
+   document.getElementById('buscaConceitos').addEventListener('input', function () {
+       const termo = this.value.toLocaleLowerCase('pt-BR');
+       const cards = document.querySelectorAll('.conceito');
+
+       cards.forEach(function (card) {
+           const textoCard = card.innerText.toLocaleLowerCase('pt-BR');
+           card.style.display = textoCard.includes(termo) ? 'flex' : 'none';
+       });
+   });
+  </script>
+ </body>
+</html>
