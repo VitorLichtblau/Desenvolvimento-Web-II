@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Sistemas de Apoio à Decisão | UDESC</title>
+    <style>
+        :root {
+            --cor-primaria: #005a32;
+            --cor-secundaria: #1e293b;
+            --cor-fundo: #f8fafc;
+            --cor-card: #fff;
+            --cor-texto: #334155;
+            --cor-destaque: #10b981;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+        body {
+            background: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.65;
+        }
+        header {
+            background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-primaria));
+            color: white;
+            padding: 2.5rem 5%;
+            text-align: center;
+        }
+        header h1 {
+            font-size: clamp(1.7rem, 4vw, 2.5rem);
+            margin-bottom: .5rem;
+        }
+        header p {
+            opacity: .92;
+        }
+        nav {
+            background: var(--cor-secundaria);
+            padding: .8rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        nav a:hover {
+            background: var(--cor-primaria);
+        }
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+        section {
+            margin-bottom: 2.5rem;
+        }
+        h2 {
+            color: var(--cor-secundaria);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #dbe5e0;
+            padding-bottom: .4rem;
+        }
+        h3 {
+            color: var(--cor-secundaria);
+            margin: .6rem 0;
+        }
+        p {
+            margin: .45rem 0;
+        }
+        .intro {
+            background: white;
+            border-left: 5px solid var(--cor-destaque);
+            padding: 1.4rem;
+            border-radius: 9px;
+            box-shadow: 0 4px 6px #0000000b;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: var(--cor-card);
+            padding: 1.3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px #0000000b;
+            border-top: 4px solid var(--cor-primaria);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Estilos do Carrossel de Conceitos */
+        .carrossel-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .carrossel-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .carrossel-btn {
+            background: var(--cor-secundaria);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+            transition: background 0.2s, transform 0.2s, opacity 0.2s;
+        }
+        .carrossel-btn:hover:not(:disabled) {
+            background: var(--cor-primaria);
+            transform: scale(1.06);
+        }
+        .carrossel-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        .carrossel-status {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.8rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e2e8f0;
+            color: var(--cor-secundaria);
+            font-size: .75rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+        code, pre {
+            font-family: Consolas, monospace;
+            background: #eef2f7;
+            border-radius: 4px;
+        }
+        code {
+            padding: 2px 5px;
+        }
+        .note {
+            background: #ecfdf5;
+            border-left: 4px solid var(--cor-destaque);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+        }
+        .quiz-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--cor-destaque);
+        }
+        .btn-opcao {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f1f5f9;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-opcao:hover {
+            background: #e2e8f0;
+        }
+        #resultado-quiz, #resultado-quiz-2, #resultado-quiz-3 {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input[type=search] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        input[type=search]:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+        }
+        a {
+            color: var(--cor-primaria);
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--cor-secundaria);
+            color: white;
+            margin-top: 3rem;
+        }
+        footer a {
+            color: #a7f3d0;
+        }
+        ul, ol {
+            padding-left: 1.4rem;
+            margin: .5rem 0;
+        }
+        @media (max-width: 900px) {
+            .carrossel-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            nav {
+                position: static;
+            }
+            main {
+                padding: 0 14px;
+            }
+            .carrossel-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sistemas de Apoio à Decisão (SAD)</h1>
+        <p>Base de conhecimento • Bacharelado em Sistemas de Informação • UDESC/CEPLAN</p>
+        <p>6SAD004 · Carga horária: 54 horas</p>
+    </header>
+
+    <nav>
+        <a href="index.html">← Página inicial</a>
+        <a href="#visao-geral">Visão geral</a>
+        <a href="#arquitetura-sad">Arquitetura</a>
+        <a href="#conceitos">Conceitos e Framework</a>
+        <a href="#processo-decisorio">Processo Decisório</a>
+        <a href="#qualidade-desenvolvimento">Qualidade e Projeto</a>
+        <a href="#quiz">Quiz</a>
+    </nav>
+
+    <main>
+        <!-- 1. SOBRE A DISCIPLINA -->
+        <section class="intro" id="visao-geral">
+            <h2>Sobre a disciplina</h2>
+            <p>
+                <strong>Sistemas de Apoio à Decisão (SAD / DSS)</strong> são sistemas computacionais interativos que auxiliam gestores e trabalhadores do conhecimento a combinar dados, modelos analíticos e comunicação para resolver problemas complexos e tomar decisões baseadas em fatos.
+            </p>
+            <p>
+                Diferente dos Sistemas de Processamento de Transações (<strong>SPT</strong>), que registram operações rotineiras do dia a dia (compras, vendas, pagamentos), o SAD extrai dados históricos e atuais (frequentemente de <em>Data Warehouses</em>) para realizar simulações, análises do tipo <code>"O que se?"</code> (<em>What-if</em>) e apoiar a vantagem competitiva das organizações.
+            </p>
+            <div class="note">
+                <strong>Princípio fundamental:</strong> o SAD é uma ferramenta auxiliar que melhora a precisão, o tempo e a qualidade da escolha, mas <strong>não substitui o tomador de decisão humano</strong>.
+            </div>
+        </section>
+
+        <!-- 2. OS 4 COMPONENTES DE UM SAD -->
+        <section id="arquitetura-sad">
+            <h2>Arquitetura: Os 4 Componentes de um SAD</h2>
+            <p>
+                Para transformar grandes volumes de dados em informação oportuna e acionável, todo SAD se estrutura em quatro componentes essenciais:
+            </p>
+            <div class="grid">
+                <article class="card">
+                    <span class="tag">Componente 1</span>
+                    <h3>Banco de Dados (BD)</h3>
+                    <p>
+                        Armazena dados internos e externos, atuais e históricos (tabelas, textos, dados geográficos e regras de negócio), consolidados em <strong>Data Warehouses</strong> ou <strong>Data Marts</strong>.
+                    </p>
+                </article>
+                <article class="card">
+                    <span class="tag">Componente 2</span>
+                    <h3>Modelo</h3>
+                    <p>
+                        Reúne ferramentas matemáticas, estatísticas, financeiras, de simulação, otimização e algoritmos de <strong>Inteligência Artificial</strong> para prever cenários e testar variáveis.
+                    </p>
+                </article>
+                <article class="card">
+                    <span class="tag">Componente 3</span>
+                    <h3>Interface com o Usuário</h3>
+                    <p>
+                        Camada visual e interativa (dashboards, gráficos, mapas, menus e consultas) que permite ao gestor manipular parâmetros e interpretar resultados com facilidade.
+                    </p>
+                </article>
+                <article class="card">
+                    <span class="tag">Componente 4</span>
+                    <h3>Comunicação</h3>
+                    <p>
+                        Arquitetura de rede, servidores Web, protocolos e integrações (cliente/servidor, nuvem e sistemas interorganizacionais) que conectam dados, modelos e usuários.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. CONCEITOS E FRAMEWORK DE SAD -->
+        <section id="conceitos">
+            <h2>Conceitos e Framework de Classificação</h2>
+            <input aria-label="Filtrar conceitos" id="buscaConceitos" placeholder="Filtrar conceitos desta página (ex: Dados, Modelo, Conhecimento, Vantagem Competitiva, SPT)..." type="search"/>
+            
+            <div class="carrossel-wrapper">
+                <button type="button" class="carrossel-btn" id="btnPrev" aria-label="Conceitos anteriores" onclick="moverCarrossel(-1)">&#8249;</button>
+                
+                <div class="carrossel-grid" id="listaConceitos">
+                    <article class="card conceito">
+                        <span class="tag">Framework • Dominante</span>
+                        <h3>SAD Orientado a Dados</h3>
+                        <p>
+                            Enfatiza o acesso e a manipulação de grandes bases de dados históricos e em tempo real. Inclui <strong>Data Warehousing</strong>, Sistemas de Informação Executiva (SIE) e Sistemas de Informação Geográfica (SIG).
+                        </p>
+                    </article>
+
+                    <article class="card conceito">
+                        <span class="tag">Framework • Dominante</span>
+                        <h3>SAD Orientado a Modelos</h3>
+                        <p>
+                            Baseia-se na manipulação de modelos financeiros, estatísticos, representativos ou de otimização para realizar análises de sensibilidade e simulações do tipo <code>"O que se?"</code> (ex.: roteirização de cargas).
+                        </p>
+                    </article>
+
+                    <article class="card conceito">
+                        <span class="tag">Framework • Dominante</span>
+                        <h3>SAD Orientado a Conhecimento</h3>
+                        <p>
+                            Constrói recomendações e diagnósticos utilizando <strong>Inteligência Artificial</strong>, mineração de dados e sistemas especialistas com regras de negócio (ex.: perfilamento de clientes e detecção de fraudes).
+                        </p>
+                    </article>
+
+                    <article class="card conceito">
+                        <span class="tag">Framework • Dominante</span>
+                        <h3>SAD de Comunicação e Documentos</h3>
+                        <p>
+                            O <strong>orientado a comunicação</strong> apoia decisões colaborativas em grupo (GDSS), reduzindo barreiras geográficas. O <strong>orientado a documentos</strong> recupera e analisa informações não estruturadas em textos e páginas Web.
+                        </p>
+                    </article>
+
+                    <article class="card conceito">
+                        <span class="tag">Estratégia</span>
+                        <h3>Vantagem Competitiva com SAD</h3>
+                        <p>
+                            Um SAD gera vantagem competitiva quando atende a 3 critérios: ocupa <strong>posição estratégica</strong> na empresa, é <strong>único/exclusivo</strong> para o processo decisório e torna-se <strong>autossustentável</strong> (meta aproximada de 3 anos).
+                        </p>
+                    </article>
+
+                    <article class="card conceito">
+                        <span class="tag">Qualidade da Informação</span>
+                        <h3>Os 4 Requisitos da Boa Informação</h3>
+                        <p>
+                            Para fundamentar decisões eficazes, a informação entregue pelo SAD deve ter: <strong>Conteúdo correto</strong> (precisa e completa), <strong>Tempo correto</strong> (atual e oportuna), <strong>Formato correto</strong> (fácil de interpretar) e <strong>Custo correto</strong>.
+                        </p>
+                    </article>
+                </div>
+
+                <button type="button" class="carrossel-btn" id="btnNext" aria-label="Próximos conceitos" onclick="moverCarrossel(1)">&#8250;</button>
+            </div>
+            <p class="carrossel-status" id="statusCarrossel"></p>
+        </section>
+
+        <!-- 4. PROCESSO DE TOMADA DE DECISÃO -->
+        <section id="processo-decisorio">
+            <h2>Níveis, Tipos e Processo de Decisão</h2>
+            <p>
+                Antes de projetar um SAD, é essencial compreender quem decide, qual o grau de estruturação do problema e em que etapa o suporte computacional agrega mais valor:
+            </p>
+            <div class="grid">
+                <article class="card">
+                    <span class="tag">Pirâmide Organizacional</span>
+                    <h3>Categorias de Decisões Gerenciais</h3>
+                    <ul>
+                        <li><strong>Planejamento Estratégico:</strong> longo prazo, amplo escopo, alocação de capital e novos mercados.</li>
+                        <li><strong>Controle de Gestão:</strong> nível tático, uso de recursos, P&amp;D e lançamento de produtos.</li>
+                        <li><strong>Controle Operacional:</strong> eficiência de processos e controle de qualidade.</li>
+                        <li><strong>Desempenho Operacional:</strong> execução rotineira e escalas diárias.</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <span class="tag">Natureza do Problema</span>
+                    <h3>Estruturadas vs. Não Estruturadas</h3>
+                    <ul>
+                        <li><strong>Programadas (Estruturadas):</strong> rotineiras, repetitivas e descritas por regras ou objetivos numéricos claros (ex.: reposição de estoque).</li>
+                        <li><strong>Não Programadas (Não Estruturadas):</strong> sem frequência definida, envolvem incertezas, muitas variáveis e julgamento humano (ex.: expansão internacional).</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <span class="tag">Modelo de Herbert Simon</span>
+                    <h3>Estágios da Tomada de Decisão</h3>
+                    <ol>
+                        <li><strong>Inteligência:</strong> monitoramento do ambiente para identificar problemas ou oportunidades.</li>
+                        <li><strong>Projeto (Design):</strong> modelação, desenvolvimento e análise das alternativas viáveis.</li>
+                        <li><strong>Escolha:</strong> seleção da melhor opção, seguida de implementação e avaliação.</li>
+                    </ol>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. FERRAMENTAS DA QUALIDADE E PROJETO DE SAD -->
+        <section id="qualidade-desenvolvimento">
+            <h2>Ferramentas da Qualidade e Desenvolvimento de SAD</h2>
+            <p>
+                Para diagnosticar gargalos antes da construção do sistema, o analista utiliza <strong>Ferramentas da Qualidade</strong> (como <em>Diagrama de Ishikawa</em> para causas e efeitos, <em>Gráfico de Pareto</em> na regra 80/20, <em>Fluxogramas</em>, <em>5W2H</em> e ciclo <em>PDCA</em>) e define a estratégia de construção (<strong>Fazer vs. Comprar</strong>).
+            </p>
+            <div class="grid">
+                <article class="card">
+                    <span class="tag">Abordagem Tradicional</span>
+                    <h3>SDLC (Ciclo de Vida)</h3>
+                    <p>
+                        Indicada para <strong>SADs corporativos de grande porte</strong> e orientados a dados, que exigem integração ampla e especificação prévia de requisitos (Análise, Projeto, Implementação, Testes, Implantação e Manutenção).
+                    </p>
+                </article>
+
+                <article class="card">
+                    <span class="tag">Abordagem Evolutiva</span>
+                    <h3>RAD (Prototipagem Rápida)</h3>
+                    <p>
+                        Preferida em cerca de 2/3 dos projetos de SAD (especialmente os orientados a <strong>modelos ou conhecimento</strong>). Constrói protótipos rápidos com forte participação dos gestores, refinando o sistema iterativamente.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 6. QUIZ DE REVISÃO -->
+        <section class="quiz-box" id="quiz">
+            <h2>Quiz de Revisão — Sistemas de Apoio à Decisão</h2>
+
+            <p style="margin: 10px 0;">
+                <strong>1. Qual categoria de SAD do framework utiliza modelos financeiros, estatísticos ou de otimização para realizar simulações do tipo “O que se?” (What-if)?</strong>
+            </p>
+            <button class="btn-opcao" onclick="verificarResposta(1, false)">A) Sistema de Processamento de Transações (SPT)</button>
+            <button class="btn-opcao" onclick="verificarResposta(1, true)">B) SAD Orientado a Modelos</button>
+            <button class="btn-opcao" onclick="verificarResposta(1, false)">C) SAD Orientado a Documentos</button>
+            <p id="resultado-quiz"></p>
+
+            <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #e2e8f0;"/>
+
+            <p style="margin: 10px 0;">
+                <strong>2. Segundo Herbert Simon, quais são os três estágios principais do processo de tomada de decisão?</strong>
+            </p>
+            <button class="btn-opcao" onclick="verificarResposta(2, true)">A) Inteligência, Projeto e Escolha</button>
+            <button class="btn-opcao" onclick="verificarResposta(2, false)">B) Planejar, Executar e Verificar</button>
+            <button class="btn-opcao" onclick="verificarResposta(2, false)">C) Coleta, Armazenamento e Descarte</button>
+            <p id="resultado-quiz-2"></p>
+
+            <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #e2e8f0;"/>
+
+            <p style="margin: 10px 0;">
+                <strong>3. Qual metodologia de desenvolvimento é mais recomendada para SADs orientados a modelos ou conhecimento, permitindo evoluir o sistema de forma iterativa junto aos gestores?</strong>
+            </p>
+            <button class="btn-opcao" onclick="verificarResposta(3, false)">A) Modelo Cascata rígido sem contato com o usuário</button>
+            <button class="btn-opcao" onclick="verificarResposta(3, false)">B) Processamento em lote (Batch) exclusivo de SPT</button>
+            <button class="btn-opcao" onclick="verificarResposta(3, true)">C) RAD (Rapid Application Development / Prototipagem Rápida)</button>
+            <p id="resultado-quiz-3"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Base de Conhecimento das Disciplinas da UDESC • Sistemas de Apoio à Decisão</p>
+        <p>Projeto Estático Colaborativo • <a href="index.html">Voltar à página inicial</a></p>
+    </footer>
+
+    <script>
+        // Controle do Carrossel + Filtro Dinâmico
+        let indiceInicial = 0;
+
+        function getCardsVisiveisPorTela() {
+            if (window.innerWidth <= 600) return 1;
+            if (window.innerWidth <= 900) return 2;
+            return 3;
+        }
+
+        function atualizarCarrossel() {
+            const termo = document.getElementById('buscaConceitos').value.toLocaleLowerCase('pt-BR');
+            const todosCards = Array.from(document.querySelectorAll('.conceito'));
+            const cardsFiltrados = todosCards.filter(card =>
+                card.innerText.toLocaleLowerCase('pt-BR').includes(termo)
+            );
+
+            const qtdVisivel = getCardsVisiveisPorTela();
+            const maxIndice = Math.max(0, cardsFiltrados.length - qtdVisivel);
+
+            if (indiceInicial > maxIndice) {
+                indiceInicial = maxIndice;
+            }
+
+            todosCards.forEach(card => card.style.display = 'none');
+
+            cardsFiltrados
+                .slice(indiceInicial, indiceInicial + qtdVisivel)
+                .forEach(card => card.style.display = 'flex');
+
+            document.getElementById('btnPrev').disabled = indiceInicial === 0;
+            document.getElementById('btnNext').disabled = indiceInicial >= maxIndice;
+
+            const status = document.getElementById('statusCarrossel');
+            if (cardsFiltrados.length === 0) {
+                status.innerText = 'Nenhum conceito encontrado para a busca.';
+            } else {
+                const inicio = indiceInicial + 1;
+                const fim = Math.min(indiceInicial + qtdVisivel, cardsFiltrados.length);
+                status.innerText = `Exibindo ${inicio}–${fim} de ${cardsFiltrados.length} conceitos`;
+            }
+        }
+
+        function moverCarrossel(direcao) {
+            indiceInicial = Math.max(0, indiceInicial + direcao);
+            atualizarCarrossel();
+        }
+
+        document.getElementById('buscaConceitos').addEventListener('input', function () {
+            indiceInicial = 0;
+            atualizarCarrossel();
+        });
+
+        window.addEventListener('resize', atualizarCarrossel);
+        atualizarCarrossel();
+
+        // Validação de resposta do Quiz
+        function verificarResposta(pergunta, correta) {
+            const idResultado = pergunta === 1 ? 'resultado-quiz' : 'resultado-quiz-' + pergunta;
+            const feedback = document.getElementById(idResultado);
+
+            const explicacoes = {
+                1: 'O SAD Orientado a Modelos permite alterar parâmetros e variáveis-chave para simular cenários e apoiar decisões.',
+                2: 'Simon define o processo decisório nas etapas de Inteligência (identificar o problema), Projeto (desenvolver alternativas) e Escolha.',
+                3: 'A prototipagem rápida (RAD) facilita o envolvimento contínuo dos gestores na validação de modelos e interfaces analíticas.'
+            };
+
+            const dicas = {
+                1: 'Dica: envolve ferramentas matemáticas e analíticas para testar cenários.',
+                2: 'Dica: envolve identificar a oportunidade, modelar alternativas e selecionar uma opção.',
+                3: 'Dica: é uma abordagem evolutiva baseada em ciclos rápidos de protótipos.'
+            };
+
+            if (correta) {
+                feedback.style.color = '#005a32';
+                feedback.innerText = '✅ Correto! ' + explicacoes[pergunta];
+            } else {
+                feedback.style.color = '#dc2626';
+                feedback.innerText = '❌ Incorreto. Tente novamente! ' + dicas[pergunta];
+            }
+        }
+    </script>
+</body>
+</html>
