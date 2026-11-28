@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Gestão da Segurança da Informação | UDESC</title>
+    <style>
+        :root {
+            --cor-primaria: #005a32;
+            --cor-secundaria: #1e293b;
+            --cor-fundo: #f8fafc;
+            --cor-card: #fff;
+            --cor-texto: #334155;
+            --cor-destaque: #10b981;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+        body {
+            background: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.65;
+        }
+        header {
+            background: linear-gradient(135deg, var(--cor-secundaria), var(--cor-primaria));
+            color: white;
+            padding: 2.5rem 5%;
+            text-align: center;
+        }
+        header h1 {
+            font-size: clamp(1.7rem, 4vw, 2.5rem);
+            margin-bottom: .5rem;
+        }
+        header p {
+            opacity: .92;
+        }
+        nav {
+            background: var(--cor-secundaria);
+            padding: .8rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        nav a:hover {
+            background: var(--cor-primaria);
+        }
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+        section {
+            margin-bottom: 2.5rem;
+        }
+        h2 {
+            color: var(--cor-secundaria);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #dbe5e0;
+            padding-bottom: .4rem;
+        }
+        h3 {
+            color: var(--cor-secundaria);
+            margin: .6rem 0;
+        }
+        p {
+            margin: .45rem 0;
+        }
+        .intro {
+            background: white;
+            border-left: 5px solid var(--cor-destaque);
+            padding: 1.4rem;
+            border-radius: 9px;
+            box-shadow: 0 4px 6px #0000000b;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: var(--cor-card);
+            padding: 1.3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px #0000000b;
+            border-top: 4px solid var(--cor-primaria);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Estilos do Carrossel de Conceitos */
+        .carrossel-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .carrossel-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .carrossel-btn {
+            background: var(--cor-secundaria);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+            transition: background 0.2s, transform 0.2s, opacity 0.2s;
+        }
+        .carrossel-btn:hover:not(:disabled) {
+            background: var(--cor-primaria);
+            transform: scale(1.06);
+        }
+        .carrossel-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        .carrossel-status {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 0.8rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e2e8f0;
+            color: var(--cor-secundaria);
+            font-size: .75rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+        code, pre {
+            font-family: Consolas, monospace;
+            background: #eef2f7;
+            border-radius: 4px;
+        }
+        code {
+            padding: 2px 5px;
+        }
+        .note {
+            background: #ecfdf5;
+            border-left: 4px solid var(--cor-destaque);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+        }
+        .quiz-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--cor-destaque);
+        }
+        .btn-opcao {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f1f5f9;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-opcao:hover {
+            background: #e2e8f0;
+        }
+        #resultado-quiz, #resultado-quiz-2, #resultado-quiz-3 {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input[type=search] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        input[type=search]:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+        }
+        a {
+            color: var(--cor-primaria);
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--cor-secundaria);
+            color: white;
+            margin-top: 3rem;
+        }
+        footer a {
+            color: #a7f3d0;
+        }
+        ul, ol {
+            padding-left: 1.4rem;
+            margin: .5rem 0;
+        }
+        @media (max-width: 900px) {
+            .carrossel-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            nav {
+                position: static;
+            }
+            main {
+                padding: 0 14px;
+            }
+            .carrossel-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Gestão da Segurança da Informação</h1>
+        <p>Base de conhecimento • Bacharelado em Sistemas de Informação • UDESC/CEPLAN</p>
+        <p>7GSI004 · Carga horária: 72</p>
+    </header>
+
+    <nav>
+        <a href="index.html">← Página inicial</a>
+        <a href="#visao-geral">Visão geral</a>
+        <a href="#triade-cia">Tríade CID</a>
+        <a href="#conceitos">Conceitos</a>
+        <a href="#ciclo-classificacao">Ciclo de Vida e Sigilo</a>
+        <a href="#governanca-psi">Governança e Dev Seguro</a>
+        <a href="#quiz">Quiz</a>
+    </nav>
+
+    <main>
+        <!-- 1. SOBRE A DISCIPLINA -->
+        <section class="intro" id="visao-geral">
+            <h2>Sobre a disciplina</h2>
+            <p>
+                A <strong>Gestão da Segurança da Informação (GSI)</strong> estuda os princípios, políticas, normas e controles necessários para proteger os ativos informacionais de uma organização. Como a informação é um recurso estratégico que orienta decisões, protegê-la envolve equilibrar <strong>pessoas, processos e tecnologia</strong>.
+            </p>
+            <p>
+                Ao longo da disciplina, são abordados fundamentos de riscos, classificação da informação, fator humano (engenharia social), segurança física e lógica, criptografia, boas práticas de desenvolvimento seguro e adequação às normas <strong>ISO/IEC 27001</strong> e <strong>LGPD</strong>.
+            </p>
+        </section>
+
+        <!-- 2. PILARES DA SEGURANÇA: TRÍADE CID -->
+        <section id="triade-cia">
+            <h2>Pilares da Segurança: Tríade CID (CIA)</h2>
+            <p>
+                Todo programa de Segurança da Informação se apoia em três propriedades essenciais que orientam a proteção dos dados:
+            </p>
+            <div class="grid">
+                <article class="card">
+                    <span class="tag">Pilar 1</span>
+                    <h3>Confidencialidade</h3>
+                    <p>
+                        Garante que a informação seja acessada somente por pessoas, sistemas ou processos devidamente autorizados (ex.: controle de acesso, senhas fortes e criptografia).
+                    </p>
+                </article>
+                <article class="card">
+                    <span class="tag">Pilar 2</span>
+                    <h3>Integridade</h3>
+                    <p>
+                        Assegura a exatidão e a completude da informação, protegendo-a contra alterações, corrupções ou exclusões não autorizadas (ex.: funções <em>hash</em> e logs de auditoria).
+                    </p>
+                </article>
+                <article class="card">
+                    <span class="tag">Pilar 3</span>
+                    <h3>Disponibilidade</h3>
+                    <p>
+                        Garante que os sistemas e dados estejam acessíveis e utilizáveis sempre que necessário por usuários autorizados (ex.: redundância, backups e proteção contra DDoS).
+                    </p>
+                </article>
+            </div>
+            <div class="note">
+                <strong>Atributos complementares:</strong> além da tríade básica, a segurança moderna exige <strong>Autenticidade</strong> (garantia da identidade de quem enviou), <strong>Não Repúdio</strong> (impossibilidade de negar a autoria de uma ação) e <strong>Legalidade</strong> (conformidade com leis e contratos).
+            </div>
+        </section>
+
+        <!-- 3. CONCEITOS FUNDAMENTAIS -->
+        <section id="conceitos">
+            <h2>Conceitos fundamentais</h2>
+            <input aria-label="Filtrar conceitos" id="buscaConceitos" placeholder="Filtrar conceitos desta página (ex: Risco, Controles, Engenharia Social, Perímetro, Zero Trust, Criptografia)..." type="search"/>
+            
+            <div class="carrossel-wrapper">
+                <button type="button" class="carrossel-btn" id="btnPrev" aria-label="Conceitos anteriores" onclick="moverCarrossel(-1)">&#8249;</button>
+                
+                <div class="carrossel-grid" id="listaConceitos">
+                    <article class="card conceito">
+                        <span class="tag">Gestão de Riscos</span>
+                        <h3>Ativo, Ameaça, Vulnerabilidade e Risco</h3>
+                        <p>
+                            <strong>Ativo</strong> é tudo o que tem valor para a empresa. <strong>Vulnerabilidade</strong> é uma fraqueza no ativo ou controle. <strong>Ameaça</strong> é o agente que pode explorar essa falha, e o <strong>Risco</strong> é a probabilidade e o impacto dessa exploração acontecer.
+                        </p>
+                    </article>
+
+                    <article class="card conceito">
+                        <span class="tag">Salvaguardas</span>
+                        <h3>Tipos de Controles de Segurança</h3>
+                        <p>
+                            Os controles reduzem riscos e dividem-se em: <strong>Preventivos</strong> (evitam o incidente antes que ocorra, como firewall e MFA), <strong>Detectáveis</strong> (identificam o evento em curso, como IDS e câmeras) e <strong>Corretivos</strong> (restauram o ambiente, como backups).
+                        </p>
+                    </article>
+
+                    <article class="card conceito">
+                        <span class="tag">Fator Humano</span>
+                        <h3>Engenharia Social</h3>
+                        <p>
+                            Manipulação psicológica para induzir usuários a revelar senhas ou executar ações inseguras. Principais técnicas: <em>Phishing</em> (e-mails falsos), <em>Pretexting</em> (história inventada), <em>Baiting</em> (iscas como pendrives) e <em>Tailgating</em> (carona física em acesso restrito).
+                        </p>
+                    </article>
+
+                    <article class="card conceito">
+                        <span class="tag">Segurança Física e Lógica</span>
+                        <h3>Perímetro, DMZ e Zero Trust</h3>
+                        <p>
+                            A <strong>Teoria do Perímetro</strong> cria camadas de defesa (cercas, biometria, firewalls e <strong>DMZ</strong> para serviços públicos). Já o modelo <strong>Zero Trust (ZTNA)</strong> assume que nenhuma rede é confiável por padrão, exigindo verificação contínua a cada acesso.
+                        </p>
+                    </article>
+
+                    <article class="card conceito">
+                        <span class="tag">Proteção de Dados</span>
+                        <h3>Criptografia Simétrica e Assimétrica</h3>
+                        <p>
+                            Na criptografia <strong>Simétrica</strong> (ex.: AES), usa-se uma única chave compartilhada para cifrar e decifrar. Na <strong>Assimétrica</strong> (ex.: RSA), utiliza-se um par de chaves: uma <strong>pública</strong> (para cifrar) e uma <strong>privada</strong> (para decifrar e assinar digitalmente).
+                        </p>
+                    </article>
+
+                    <article class="card conceito">
+                        <span class="tag">Normas e Leis</span>
+                        <h3>ISO/IEC 27001 e LGPD</h3>
+                        <p>
+                            A <strong>ISO/IEC 27001</strong> define requisitos para implementar e certificar um SGSI (Sistema de Gestão da Segurança da Informação). No Brasil, a <strong>LGPD (Lei nº 13.709/2018)</strong> regula o tratamento de dados pessoais e exige medidas técnicas e administrativas de proteção.
+                        </p>
+                    </article>
+                </div>
+
+                <button type="button" class="carrossel-btn" id="btnNext" aria-label="Próximos conceitos" onclick="moverCarrossel(1)">&#8250;</button>
+            </div>
+            <p class="carrossel-status" id="statusCarrossel"></p>
+        </section>
+
+        <!-- 4. CICLO DE VIDA E CLASSIFICAÇÃO DA INFORMAÇÃO -->
+        <section id="ciclo-classificacao">
+            <h2>Ciclo de Vida e Classificação da Informação</h2>
+            <p>
+                Toda informação percorre um fluxo contínuo desde sua criação até o descarte seguro, exigindo controles adequados ao seu nível de criticidade:
+            </p>
+            <div class="grid">
+                <article class="card">
+                    <span class="tag">Fluxo Informacional</span>
+                    <h3>5 Etapas do Ciclo de Vida</h3>
+                    <ol>
+                        <li><strong>Identificação:</strong> reconhecimento das necessidades de informação.</li>
+                        <li><strong>Obtenção:</strong> coleta, criação ou aquisição dos dados.</li>
+                        <li><strong>Tratamento:</strong> organização, formatação e processamento.</li>
+                        <li><strong>Armazenamento:</strong> guarda segura em mídia física ou digital.</li>
+                        <li><strong>Distribuição, Uso e Descarte:</strong> compartilhamento autorizado e destruição segura ao fim da utilidade.</li>
+                    </ol>
+                </article>
+
+                <article class="card">
+                    <span class="tag">Níveis de Sigilo</span>
+                    <h3>Classificação de Ativos</h3>
+                    <ul>
+                        <li><strong>Pública:</strong> pode ser divulgada livremente sem prejuízo à instituição.</li>
+                        <li><strong>Interna:</strong> acesso restrito aos colaboradores da organização.</li>
+                        <li><strong>Confidencial:</strong> acesso limitado a grupos específicos; vazamento gera impacto financeiro ou operacional.</li>
+                        <li><strong>Secreta:</strong> altíssima criticidade estratégica; exige criptografia forte e controle rigoroso.</li>
+                    </ul>
+                </article>
+            </div>
+            <div class="note">
+                <strong>Papéis na classificação:</strong> o <strong>Proprietário da Informação</strong> (gestor da área de negócio) define o nível de sigilo e quem pode acessar; já o <strong>Custodiante</strong> (equipe de TI) aplica os controles técnicos para proteger o dado.
+            </div>
+        </section>
+
+        <!-- 5. GOVERNANÇA, PSI E DESENVOLVIMENTO SEGURO -->
+        <section id="governanca-psi">
+            <h2>Governança, PSI e Desenvolvimento Seguro</h2>
+            <p>
+                A <strong>Política de Segurança da Informação (PSI)</strong> é o documento estratégico aprovado pela alta direção que define regras de uso aceitável, responsabilidades e diretrizes de proteção. Sua gestão segue o ciclo de melhoria contínua <strong>PDCA</strong> (<em>Plan, Do, Check, Act</em>).
+            </p>
+            <div class="grid">
+                <article class="card">
+                    <span class="tag">Engenharia de Software</span>
+                    <h3>Separação de Ambientes</h3>
+                    <p>
+                        Para evitar falhas em sistemas ativos, o desenvolvimento deve isolar três ambientes: <strong>Build/Desenvolvimento</strong> (codificação e testes unitários), <strong>Homologação/QA</strong> (validação funcional e de segurança) e <strong>Produção</strong> (ambiente oficial utilizado pelos usuários finais).
+                    </p>
+                </article>
+
+                <article class="card">
+                    <span class="tag">Código Seguro</span>
+                    <h3>Boas Práticas de Programação</h3>
+                    <p>
+                        Validar e sanitizar todas as entradas de usuários previne ataques como <code>SQL Injection</code> e <code>Buffer Overflow</code>. Além disso, senhas, tokens e chaves de API nunca devem ficar expostos (<em>hardcoded</em>) no código-fonte ou em repositórios públicos.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 6. QUIZ DE REVISÃO -->
+        <section class="quiz-box" id="quiz">
+            <h2>Quiz de Revisão — Segurança da Informação</h2>
+
+            <p style="margin: 10px 0;">
+                <strong>1. Qual pilar da Tríade CID garante que uma informação não foi alterada de forma indevida durante o armazenamento ou transmissão?</strong>
+            </p>
+            <button class="btn-opcao" onclick="verificarResposta(1, false)">A) Disponibilidade</button>
+            <button class="btn-opcao" onclick="verificarResposta(1, true)">B) Integridade</button>
+            <button class="btn-opcao" onclick="verificarResposta(1, false)">C) Confidencialidade</button>
+            <p id="resultado-quiz"></p>
+
+            <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #e2e8f0;"/>
+
+            <p style="margin: 10px 0;">
+                <strong>2. Na classificação da informação, quem tem a responsabilidade de definir o nível de sigilo e autorizar o acesso aos dados?</strong>
+            </p>
+            <button class="btn-opcao" onclick="verificarResposta(2, true)">A) Proprietário da Informação</button>
+            <button class="btn-opcao" onclick="verificarResposta(2, false)">B) Usuário Final</button>
+            <button class="btn-opcao" onclick="verificarResposta(2, false)">C) Auditor Externo</button>
+            <p id="resultado-quiz-2"></p>
+
+            <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #e2e8f0;"/>
+
+            <p style="margin: 10px 0;">
+                <strong>3. Qual prática de desenvolvimento seguro previne que comandos maliciosos enviados em formulários manipulem consultas ao banco de dados?</strong>
+            </p>
+            <button class="btn-opcao" onclick="verificarResposta(3, false)">A) Armazenar chaves de API diretamente no código-fonte</button>
+            <button class="btn-opcao" onclick="verificarResposta(3, false)">B) Utilizar apenas criptografia simétrica no front-end</button>
+            <button class="btn-opcao" onclick="verificarResposta(3, true)">C) Validar e sanitizar entradas contra SQL Injection</button>
+            <p id="resultado-quiz-3"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Base de Conhecimento das Disciplinas da UDESC • Gestão da Segurança da Informação</p>
+        <p>Projeto Estático Colaborativo • <a href="index.html">Voltar à página inicial</a></p>
+    </footer>
+
+    <script>
+        // Controle do Carrossel + Filtro Dinâmico
+        let indiceInicial = 0;
+
+        function getCardsVisiveisPorTela() {
+            if (window.innerWidth <= 600) return 1;
+            if (window.innerWidth <= 900) return 2;
+            return 3;
+        }
+
+        function atualizarCarrossel() {
+            const termo = document.getElementById('buscaConceitos').value.toLocaleLowerCase('pt-BR');
+            const todosCards = Array.from(document.querySelectorAll('.conceito'));
+            const cardsFiltrados = todosCards.filter(card =>
+                card.innerText.toLocaleLowerCase('pt-BR').includes(termo)
+            );
+
+            const qtdVisivel = getCardsVisiveisPorTela();
+            const maxIndice = Math.max(0, cardsFiltrados.length - qtdVisivel);
+
+            if (indiceInicial > maxIndice) {
+                indiceInicial = maxIndice;
+            }
+
+            todosCards.forEach(card => card.style.display = 'none');
+
+            cardsFiltrados
+                .slice(indiceInicial, indiceInicial + qtdVisivel)
+                .forEach(card => card.style.display = 'flex');
+
+            document.getElementById('btnPrev').disabled = indiceInicial === 0;
+            document.getElementById('btnNext').disabled = indiceInicial >= maxIndice;
+
+            const status = document.getElementById('statusCarrossel');
+            if (cardsFiltrados.length === 0) {
+                status.innerText = 'Nenhum conceito encontrado para a busca.';
+            } else {
+                const inicio = indiceInicial + 1;
+                const fim = Math.min(indiceInicial + qtdVisivel, cardsFiltrados.length);
+                status.innerText = `Exibindo ${inicio}–${fim} de ${cardsFiltrados.length} conceitos`;
+            }
+        }
+
+        function moverCarrossel(direcao) {
+            indiceInicial = Math.max(0, indiceInicial + direcao);
+            atualizarCarrossel();
+        }
+
+        document.getElementById('buscaConceitos').addEventListener('input', function () {
+            indiceInicial = 0;
+            atualizarCarrossel();
+        });
+
+        window.addEventListener('resize', atualizarCarrossel);
+        atualizarCarrossel();
+
+        // Validação de resposta do Quiz
+        function verificarResposta(pergunta, correta) {
+            const idResultado = pergunta === 1 ? 'resultado-quiz' : 'resultado-quiz-' + pergunta;
+            const feedback = document.getElementById(idResultado);
+
+            const explicacoes = {
+                1: 'A Integridade garante que os dados permaneçam exatos e sem modificações não autorizadas.',
+                2: 'O Proprietário define a classificação e as permissões, enquanto o Custodiante (TI) aplica os controles técnicos.',
+                3: 'Tratar entradas e usar consultas parametrizadas evita ataques de SQL Injection.'
+            };
+
+            const dicas = {
+                1: 'Dica: envolve manter o conteúdo original intacto contra alterações.',
+                2: 'Dica: é o gestor da área de negócio responsável pelo ativo informacional.',
+                3: 'Dica: envolve filtrar dados digitados pelo usuário antes de enviá-los ao banco.'
+            };
+
+            if (correta) {
+                feedback.style.color = '#005a32';
+                feedback.innerText = '✅ Correto! ' + explicacoes[pergunta];
+            } else {
+                feedback.style.color = '#dc2626';
+                feedback.innerText = '❌ Incorreto. Tente novamente! ' + dicas[pergunta];
+            }
+        }
+    </script>
+</body>
+</html>
